@@ -1,4 +1,9 @@
+import Image from "next/image";
 import { FlightScene, EducatorScene } from "./LearningScenes";
+import PhotoBoard, { type BoardPhoto } from "../shared/PhotoBoard";
+import ParallaxRunner from "../shared/ParallaxRunner";
+import IscHeroArt from "./IscHeroArt";
+import isc from "./IscHero.module.css";
 import ProgramMotion from "./ProgramMotion";
 import ProgramArt from "./ProgramArt";
 import { Ending, List, applicationUrl } from "./ProgramPages";
@@ -10,12 +15,78 @@ import s from "./Programs.module.css";
 import HeroScene from "../shared/HeroScene";
 import career from "./CareerHero.module.css";
 
+function Portrait({ src, name, role, w, h }: { src: string; name: string; role: string; w: number; h: number }) {
+  return (
+    <figure className={s.portrait}>
+      {/* Frame takes the photo's own ratio, so the whole photo fills it. */}
+      <span style={{ aspectRatio: `${w} / ${h}` }} data-tilt>
+        <Image src={src} alt={name} width={w} height={h} sizes="220px" />
+      </span>
+      <figcaption>
+        <strong>{name}</strong>
+        <small>{role}</small>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Drifting shapes behind each column's portraits: a soft blob, a dotted
+ *  ring, a sparkle and a little paper plane, each on its own parallax speed. */
+function PortraitDecor({ variant }: { variant: 0 | 1 | 2 }) {
+  return (
+    <div className={`${s.decor} ${s[`decor${variant}`]}`} aria-hidden>
+      <span className={s.decorBlob} data-parallax="-0.08" />
+      <svg className={s.decorRing} data-parallax="0.12" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" />
+      </svg>
+      <svg className={s.decorSpark} data-parallax="-0.2" viewBox="0 0 40 40">
+        <path d="M20 2v36M2 20h36M8 8l24 24M32 8 8 32" />
+      </svg>
+      <svg className={s.decorPlane} data-parallax="0.22" viewBox="0 0 60 40">
+        <path d="M2 20 58 2 40 38 30 24zM30 24 58 2" />
+        <path className={s.decorTrail} d="M2 20C-14 26-20 36-34 34" />
+      </svg>
+    </div>
+  );
+}
+
+const iscPhotos: BoardPhoto[] = [
+  { src: "/page-images/isc/school-affiliations-and-accreditations-img1.webp", alt: "Senior students discussing work around a library table", caption: "Study circles in the library", tag: "LIBRARY", width: 1200, height: 800 },
+  { src: "/page-images/isc/school-affiliations-and-accreditations-img2.webp", alt: "A smiling senior student holding a notebook", caption: "Ready for the next question", tag: "CONFIDENCE", width: 1200, height: 800 },
+  { src: "/page-images/isc/school-affiliations-and-accreditations-img3.webp", alt: "Three senior students reading together outdoors", caption: "Notes, shared under the trees", tag: "TOGETHER", width: 1200, height: 800 },
+  { src: "/page-images/isc/school-affiliations-and-accreditations-img4.webp", alt: "Senior students standing in a line on the school court", caption: "The senior batch", tag: "CLASS OF NIRAJ", width: 1200, height: 800 },
+  { src: "/page-images/isc/school-affiliations-and-accreditations-img5.webp", alt: "Two senior students smiling with their books", caption: "Books in hand, futures in view", tag: "AMBITION", width: 1200, height: 800 },
+];
+
+// Icon paths are drawn on a 40×40 grid, stroked only.
+const iscFaculty: [string, string, number, string][] = [
+  ["CH. Santhosh", "Organic Chemistry", 15, "M15 6h10M17 6v10L8 32a3 3 0 0 0 3 4h18a3 3 0 0 0 3-4l-9-16V6M12 26h16"],
+  ["Surabhi Gouthami", "Biology", 14, "M20 36V18M20 18c0-8 6-12 13-12 0 8-5 12-13 12zM20 24c0-6-5-9-11-9 0 6 4 9 11 9z"],
+  ["Vishwanath Ashok Bastawade", "Mathematics", 10, "M6 10h12M12 4v12M23 10h11M7 28l9 9M16 28l-9 9M23 30h11M28.5 25v.1M28.5 35v.1"],
+  ["Harika Sanikomu", "Home Science", 7, "M6 20 20 8l14 12M10 17v17h20V17M17 34v-9h6v9"],
+  ["Srinath Radhakrishnan", "Mass Media Communication", 4, "M8 16h16l8-6v20l-8-6H8zM12 24l3 10"],
+];
+
 export function IscPage() {
   return (
     <main className={`${s.page} ${s.dark}`}>
       <ProgramMotion kind="isc" />
-      <section className={s.hero} data-program-stage data-light>
-        <div className={s.heroCopy} data-hero-copy>
+      <section className={`${s.hero} ${isc.hero}`} data-program-stage>
+        <div className={isc.backdrop} aria-hidden>
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <circle cx="1060" cy="460" r="420" />
+            <circle cx="1060" cy="460" r="560" strokeDasharray="2 10" />
+            <circle cx="1060" cy="460" r="720" />
+          </svg>
+          {[8, 22, 37, 51, 64, 78, 90].map((left, i) => (
+            <i
+              key={left}
+              className={isc.dust}
+              style={{ left: `${left}%`, bottom: `${(i * 13) % 30}%`, animationDelay: `${i * -2}s` }}
+            />
+          ))}
+        </div>
+        <div className={`${s.heroCopy} ${isc.copy}`} data-hero-copy>
           <span className={s.eyebrow}>ISC / CLASSES XI & XII</span>
           <h1>
             Your world.
@@ -32,8 +103,13 @@ export function IscPage() {
             </a>
             <small>THE NEXT CHAPTER AT NIRAJ</small>
           </div>
+          <div className={isc.chips}>
+            {["CISCE · SINCE 1986", "6 SUBJECT STREAMS", "6 OPTIONALS", "ENGLISH MEDIUM"].map((x) => (
+              <span key={x}>{x}</span>
+            ))}
+          </div>
         </div>
-        <ProgramArt kind="orbit" />
+        <IscHeroArt />
       </section>
       <section className={`${s.section} ${s.intro}`}>
         <div>
@@ -113,11 +189,44 @@ export function IscPage() {
           ]}
         />
       </section>
+      <PhotoBoard
+        tone="dark"
+        variant="mosaic"
+        accent="#e5bd66"
+        eyebrow="SENIOR SCHOOL, IN FOCUS"
+        title={
+          <>
+            Two years that
+            <br />
+            feel like their own.
+          </>
+        }
+        photos={iscPhotos}
+      />
       <section className={`${s.section} ${s.lightSection}`}>
         <span className={s.eyebrow}>PEOPLE WHO KNOW YOUR POTENTIAL</span>
         <h2>Guidance, close at hand.</h2>
-        <div className={s.subjectColumns}>
+        <ParallaxRunner />
+        <div className={`${s.subjectColumns} ${s.guidanceColumns}`}>
           <div data-enter>
+            <div className={s.portraits}>
+              <PortraitDecor variant={0} />
+              <svg className={s.founderSeal} viewBox="0 0 120 120" aria-hidden>
+                <defs>
+                  <path id="seal-ring" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0" />
+                </defs>
+                <circle cx="60" cy="60" r="54" />
+                <circle cx="60" cy="60" r="33" />
+                <text>
+                  <textPath href="#seal-ring">
+                    NIRAJ PUBLIC SCHOOL · SINCE 1986 ·
+                  </textPath>
+                </text>
+                <text x="60" y="66" textAnchor="middle" className={s.sealYear}>
+                  1986
+                </text>
+              </svg>
+            </div>
             <h3>A founding commitment</h3>
             <p>
               Founder Principal Dr. Mrs. B. Jyothi Reddy’s dedication to
@@ -125,6 +234,11 @@ export function IscPage() {
             </p>
           </div>
           <div data-enter>
+            <div className={s.portraits}>
+              <PortraitDecor variant={1} />
+              <Portrait src="/page-images/isc/jivitesh-reddy-isc-management.webp" name="B. Jivitesh Reddy" role="Director" w={336} h={433} />
+              <Portrait src="/page-images/isc/sangeetha-isc-management.webp" name="Ms. Sangeetha Raghuram" role="General Secretary" w={169} h={173} />
+            </div>
             <h3>Experienced leadership</h3>
             <p>
               Director B. Jivitesh Reddy and General Secretary Sangeetha
@@ -132,6 +246,10 @@ export function IscPage() {
             </p>
           </div>
           <div data-enter>
+            <div className={s.portraits}>
+              <PortraitDecor variant={2} />
+              <Portrait src="/page-images/isc/dr-mrs-lakshmi-krishnan-isc-management.webp" name="Dr. Mrs. Lakshmi Krishnan" role="Vice Principal" w={400} h={399} />
+            </div>
             <h3>Senior school expertise</h3>
             <p>
               Dr. Mrs. Lakshmi Krishnan, Vice Principal — Senior School, holds
@@ -140,6 +258,23 @@ export function IscPage() {
             </p>
           </div>
         </div>
+        <div className={s.galleryNote} />
+        <span className={s.eyebrow}>THE SENIOR SCHOOL FACULTY</span>
+        <ul className={s.facultyGrid}>
+          {iscFaculty.map(([name, subject, years, icon]) => (
+            <li key={name} data-enter>
+              <svg viewBox="0 0 40 40" aria-hidden>
+                <path d={icon} />
+              </svg>
+              <b>
+                {years}
+                <small>YRS</small>
+              </b>
+              <strong>{name}</strong>
+              <span>{subject}</span>
+            </li>
+          ))}
+        </ul>
         <div className={s.galleryNote} />
         <div className={s.intro}>
           <h2>

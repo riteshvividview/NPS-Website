@@ -7,6 +7,7 @@ export interface Achiever {
   teaser: string;
   bio: string[];
   links?: { label: string; href: string }[];
+  photo?: string;
 }
 
 export interface YoungAchieversContent {
@@ -41,6 +42,7 @@ export const youngAchieversContent: YoungAchieversContent = {
   achievers: [
     {
       name: "Jnaneshwar Saravanan",
+      photo: "/page-images/young-achievers/jnaneshwar-saravanan.webp",
       category: "literary",
       teaser: "Bubbles over with enthusiasm about knowing different things — his story “A Day in a Pizza” made it into print.",
       bio: [
@@ -54,6 +56,7 @@ export const youngAchieversContent: YoungAchieversContent = {
     },
     {
       name: "Avinash Gondela",
+      photo: "/page-images/young-achievers/avinash-gondela.webp",
       category: "literary",
       teaser: "A calm, well-organised thinker whose story “The Secret of the Blue Blood” is now in print.",
       bio: [
@@ -63,6 +66,7 @@ export const youngAchieversContent: YoungAchieversContent = {
     },
     {
       name: "P.S. S. Vyshnavi",
+      photo: "/page-images/young-achievers/p-s-s-vyshnavi.webp",
       category: "literary",
       teaser: "A bright, precise writer — her story “The Three Friends” is published in “Out of the Cocoon”.",
       bio: [
@@ -72,6 +76,7 @@ export const youngAchieversContent: YoungAchieversContent = {
     },
     {
       name: "Pranitha Sridhar",
+      photo: "/page-images/young-achievers/pranitha-sridhar.webp",
       category: "literary",
       teaser: "Respectful and disciplined — her story “Santa Claus: Truth or Tale” is published in “Out of the Cocoon”.",
       bio: [
@@ -81,6 +86,7 @@ export const youngAchieversContent: YoungAchieversContent = {
     },
     {
       name: "Ayan Bajpai",
+      photo: "/page-images/young-achievers/ayan-bajpai.webp",
       category: "literary",
       teaser: "Full of innovative ideas and a love for role play — his story “The Wooden Pots” is now in print.",
       bio: [
@@ -90,6 +96,7 @@ export const youngAchieversContent: YoungAchieversContent = {
     },
     {
       name: "Lahari M Girish",
+      photo: "/page-images/young-achievers/lahari-m-girish.webp",
       grade: "Grade 8",
       category: "sports",
       teaser: "Niraj's rising kickboxing champion — gold for India at the World Kickboxing Championship in Cairo.",
@@ -100,6 +107,7 @@ export const youngAchieversContent: YoungAchieversContent = {
     },
     {
       name: "Jiya Saxena",
+      photo: "/page-images/young-achievers/jiya-saxena.webp",
       category: "sports",
       teaser: "Niraj's rising karate star — gold at the National Level Karate Open Championship.",
       bio: [
@@ -109,6 +117,7 @@ export const youngAchieversContent: YoungAchieversContent = {
     },
     {
       name: "Manthan Shah",
+      photo: "/page-images/young-achievers/manthan-shah.webp",
       grade: "Grade 9C",
       category: "sports",
       teaser: "Took on Hussain Sagar Lake in the Laser 4.7 category, racing for the Yachting Association of India.",
@@ -119,6 +128,7 @@ export const youngAchieversContent: YoungAchieversContent = {
     },
     {
       name: "Jinesh Patel",
+      photo: "/page-images/young-achievers/jinesh-patel.webp",
       grade: "Grade 4",
       category: "literary",
       teaser: "Won 1st prize all over India in the Great Indian Writers Challenge, judged alongside Ruskin Bond.",
@@ -129,6 +139,7 @@ export const youngAchieversContent: YoungAchieversContent = {
     },
     {
       name: "Sai Deeksha",
+      photo: "/page-images/young-achievers/sai-deeksha.webp",
       grade: "Grade 4",
       category: "music",
       teaser: "Won a Certificate of Distinction from Trinity College London for playing the electronic keyboard.",
@@ -139,6 +150,7 @@ export const youngAchieversContent: YoungAchieversContent = {
     },
     {
       name: "Paruchuri Sai Shashank",
+      photo: "/page-images/young-achievers/paruchuri-sai-shashank.webp",
       grade: "Grade 7",
       category: "academics",
       teaser: "Ranked 13th worldwide at the International Science Olympiad, among 1.2 lakh students from 70 countries.",

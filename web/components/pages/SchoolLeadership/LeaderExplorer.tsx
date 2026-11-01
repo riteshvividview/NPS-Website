@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import styles from "./LeaderExplorer.module.css";
 import type { Leader } from "@/content/pages/schoolLeadership";
@@ -78,7 +79,19 @@ export default function LeaderExplorer({
 
         <div className={styles.panel} ref={panelRef}>
           <p className={styles.profileIndex}>THE LEADERSHIP COLLECTION / {String(active + 1).padStart(2, "0")}</p>
-          <span className={styles.panelAvatar}>{initials(leader.name)}</span>
+          {leader.photo ? (
+            <span className={`${styles.panelAvatar} ${styles.panelPhoto}`}>
+              {/* Keyed by leader so the reveal replays on every switch. */}
+              <span key={leader.key} className={styles.photoClip}>
+                <Image src={leader.photo} alt={leader.name} width={600} height={600} sizes="420px" priority={active === 0} />
+              </span>
+              <svg viewBox="0 0 100 100" aria-hidden>
+                <path d="M8 60a42 42 0 0 1 84 0" />
+              </svg>
+            </span>
+          ) : (
+            <span className={styles.panelAvatar}>{initials(leader.name)}</span>
+          )}
           <h3 className={styles.panelName}>{leader.name}</h3>
           <p className={styles.panelTitle}>{leader.title}</p>
           {leader.qualifications && <p className={styles.panelQuals}>{leader.qualifications}</p>}

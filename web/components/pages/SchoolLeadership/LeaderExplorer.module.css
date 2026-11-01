@@ -222,3 +222,22 @@
 @media(max-width:640px) { .section { padding-top:40px; }.panel { box-shadow:6px 6px 0 #e3e8e3; } }
 
 .section{position:relative;z-index:3;margin-top:-40px;border-radius:40px 40px 0 0;background:#f4f1e7;padding-top:100px}.headline{font-size:clamp(40px,5vw,68px);letter-spacing:-.04em}.explorer{margin-top:55px;gap:50px}.navItem{border:0;border-bottom:1px solid #cbd3cf;border-radius:0;background:transparent;padding:20px 0;min-height:90px}.navItem.isActive{background:#36583a;padding:20px 16px}.navAvatar{background:none;font:32px var(--font-fraunces);color:#8b9a74;border-radius:0}.navItem.isActive .navAvatar{background:none;color:#d8cf9a}.navName{font-family:var(--font-fraunces);font-size:20px;font-weight:400;white-space:normal}.navText{white-space:normal}.navTitle{font-size:11px}.panel{position:relative;background:#eae5d3;border:0;box-shadow:none;border-radius:2px;padding:50px}.profileIndex{font:9px var(--font-ibm-plex-mono);letter-spacing:.12em;color:#697449;margin-bottom:30px}.panelAvatar{width:140px;height:165px;background:#dce0c7;color:#47633d;border-radius:100px 100px 4px 4px;font-size:60px;border:1px solid #b3c4ba}.panelName{font-size:clamp(29px,4vw,48px);letter-spacing:-.035em;margin-top:25px}.panelBio{border-top:1px solid #a6bbb1;padding-top:28px}.panelBio p{font-size:16px;line-height:1.9}.panelTitle{margin-top:12px}.panelQuals{margin-top:10px}@media(max-width:899px){.section{padding-top:60px}.navItem{min-width:210px;max-width:260px;border:1px solid #cad2c8;padding:15px}.navItem.isActive{padding:15px}.navName{font-size:17px}.navAvatar{font-size:25px}.nav{margin-bottom:20px}.panel{padding:30px 24px}.panelBio p{font-size:14px}.panelAvatar{width:100px;height:120px;font-size:42px}.explorer{margin-top:30px}}
+/* Leader photo inside the arched frame; the whole photo shows (contain). */
+.panelPhoto{position:relative;overflow:visible;width:180px;height:210px;padding:0;background:linear-gradient(170deg,#e9ecd7,#cfd8bd)}
+.panelPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;border-radius:100px 100px 4px 4px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.panelPhoto svg{position:absolute;inset:-14px -14px auto;width:calc(100% + 28px);fill:none;stroke:#a7905a;stroke-width:.8;stroke-dasharray:3 4;stroke-linecap:round;pointer-events:none;animation:archDraw 1.2s ease both}
+.panel:hover .panelPhoto img{transform:scale(1.04) translateY(-3px)}
+@keyframes archDraw{from{stroke-dashoffset:120;opacity:0}}
+@media(max-width:899px){.panelPhoto{width:130px;height:152px}}
+@media(prefers-reduced-motion:reduce){.panelPhoto svg{animation:none}}
+/* Photos fill the arched frame (cover). On every leader switch the photo
+   is revealed by a curtain wipe rising from the bottom, settling from a
+   slight zoom, with a gold sweep line riding the wipe's edge. */
+.photoClip{position:absolute;inset:0;overflow:hidden;border-radius:100px 100px 4px 4px;animation:photoReveal .9s cubic-bezier(.65,0,.2,1) both}
+.panelPhoto .photoClip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:0;animation:photoSettle 1.3s cubic-bezier(.2,.8,.2,1) both}
+.photoClip::after{content:'';position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#e5bd66,transparent);box-shadow:0 0 14px #e5bd66;animation:sweepLine .9s cubic-bezier(.65,0,.2,1) both;pointer-events:none}
+.panel:hover .panelPhoto img{transform:none}
+@keyframes photoReveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes photoSettle{from{transform:scale(1.25);filter:saturate(.4) brightness(1.1)}to{transform:scale(1);filter:none}}
+@keyframes sweepLine{from{top:100%;opacity:1}85%{opacity:1}to{top:0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.photoClip,.panelPhoto .photoClip img,.photoClip::after{animation:none}.photoClip::after{display:none}}

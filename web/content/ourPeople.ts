@@ -6,6 +6,10 @@ export interface Portrait {
   captionLine1: string;
   captionLine2: string;
   underline: boolean;
+  /** The real person behind the portrait, shown as a small label under
+   *  the theme caption above. */
+  name: string;
+  designation: string;
 }
 
 export interface OurPeopleContent {
@@ -43,31 +47,39 @@ export const ourPeopleContent: OurPeopleContent = {
   portraits: [
     {
       image: "/Home Page/06-our-people/portrait-1.png",
-      alt: "School founder / director portrait",
+      alt: "B. Jyothi Reddy, President / Chairman",
       captionLine1: "Vision",
       captionLine2: "For Generations",
       underline: true,
+      name: "B. Jyothi Reddy",
+      designation: "President / Chairman",
     },
     {
       image: "/Home Page/06-our-people/portrait-2.png",
-      alt: "Principal portrait",
+      alt: "B. Jivitesh Reddy, Life Member",
       captionLine1: "Leadership",
       captionLine2: "With Empathy",
       underline: false,
+      name: "B. Jivitesh Reddy",
+      designation: "Life Member",
     },
     {
       image: "/Home Page/06-our-people/portrait-3.png",
-      alt: "Vice principal portrait",
+      alt: "B. Gavish Reddy, Life Member",
       captionLine1: "Progress",
       captionLine2: "Through Education",
       underline: true,
+      name: "B. Gavish Reddy",
+      designation: "Life Member",
     },
     {
       image: "/Home Page/06-our-people/portrait-4.png",
-      alt: "Academic coordinator portrait",
+      alt: "Sangeeta Raghuram, General Secretary",
       captionLine1: "Commitment",
       captionLine2: "To Brighter Tomorrows",
       underline: false,
+      name: "Sangeeta Raghuram",
+      designation: "General Secretary",
     },
   ],
 };

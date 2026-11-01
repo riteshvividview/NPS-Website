@@ -171,3 +171,25 @@
 
 
 .section { border-top:1px solid #e0dacd; }.headline { font-size:clamp(30px,4vw,44px); }
+/* Student portraits: whole photo visible (contain) inside a framed print. */
+.featuredPhoto,.cardPhoto{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(160deg,#f1ebdc,#e2d8c2);border-radius:16px}
+.featuredPhoto{flex:none;width:200px;rotate:-2deg;box-shadow:8px 8px 0 #e6dcc6;transition:rotate .6s cubic-bezier(.2,.8,.2,1)}
+.featured:hover .featuredPhoto{rotate:0deg}
+.featuredPhoto img,.cardPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cardPhoto{width:100%;margin-bottom:6px}
+.cardPhoto::after{content:'';position:absolute;inset:8px;border:1px solid #ffffffb0;border-radius:10px;pointer-events:none}
+.card{justify-content:flex-start;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px rgba(20,40,30,.12)}
+.card:hover .cardPhoto img{transform:scale(1.05)}
+.cardBio{font-size:13px;line-height:1.6;color:#56604f}
+.cardWork{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:12px;font-weight:600}
+.cardWork svg{width:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+@media(max-width:640px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .featured{grid-column:1/-1;align-items:center;text-align:center}
+  .featuredPhoto{width:min(60%,220px)}
+  .works ul{justify-content:center}
+  .card{padding:12px 10px 16px;border-radius:16px}
+  .cardBio{font-size:11.5px}
+  .cardWork{font-size:10.5px;padding:5px 9px}
+}

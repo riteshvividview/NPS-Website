@@ -1,3 +1,4 @@
+import Image from "next/image";
 import RevealOnScroll from "@/components/pages/shared/RevealOnScroll";
 import styles from "./StudentSpotlights.module.css";
 import type { StudentSpotlight } from "@/content/pages/studentsAtNps";
@@ -25,7 +26,7 @@ export default function StudentSpotlights({
   spotlights: StudentSpotlight[];
 }) {
   const featured = spotlights.find((s) => !s.comingSoon);
-  const rest = spotlights.filter((s) => s.comingSoon);
+  const rest = spotlights.filter((s) => s !== featured);
 
   return (
     <section className={styles.section}>
@@ -38,7 +39,13 @@ export default function StudentSpotlights({
       <RevealOnScroll className={styles.grid}>
         {featured && (
           <div className={`${styles.featured} js-reveal`}>
-            <span className={styles.featuredAvatar}>{initials(featured.name)}</span>
+            {featured.photo ? (
+              <span className={styles.featuredPhoto}>
+                <Image src={featured.photo} alt={featured.name} width={1120} height={1400} sizes="(max-width: 640px) 60vw, 240px" />
+              </span>
+            ) : (
+              <span className={styles.featuredAvatar}>{initials(featured.name)}</span>
+            )}
             <div className={styles.featuredBody}>
               <h3 className={styles.featuredName}>{featured.name}</h3>
               {featured.bio?.map((p, i) => (
@@ -62,9 +69,29 @@ export default function StudentSpotlights({
 
         {rest.map((s) => (
           <div className={`${styles.card} js-reveal`} key={s.key}>
-            <span className={styles.cardAvatar}>{initials(s.name)}</span>
+            {s.photo ? (
+              <span className={styles.cardPhoto}>
+                <Image src={s.photo} alt={s.name} width={1120} height={1400} sizes="(max-width: 640px) 45vw, 230px" />
+              </span>
+            ) : (
+              <span className={styles.cardAvatar}>{initials(s.name)}</span>
+            )}
             <span className={styles.cardName}>{s.name}</span>
-            <span className={styles.cardTag}>Profile coming soon</span>
+            {s.comingSoon ? (
+              <span className={styles.cardTag}>Profile coming soon</span>
+            ) : (
+              <>
+                {s.bio?.[0] && <span className={styles.cardBio}>{s.bio[0]}</span>}
+                {s.works?.map((w) => (
+                  <span className={styles.cardWork} key={w}>
+                    <svg viewBox="0 0 20 20" aria-hidden>
+                      <path d="M3 4.5C5.5 3.5 8 3.8 10 5.5c2-1.7 4.5-2 7-1v11c-2.5-1-5-.7-7 1-2-1.7-4.5-2-7-1zM10 5.5v11" />
+                    </svg>
+                    “{w}”
+                  </span>
+                ))}
+              </>
+            )}
           </div>
         ))}
       </RevealOnScroll>

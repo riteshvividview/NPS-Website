@@ -177,23 +177,34 @@ function SceneMotion({ kind }: { kind: string }) {
       () => {
         if (kind === "high") {
           const track = root.querySelector("[data-project-track]");
-          if (track)
+          if (track) {
+            const distance = () =>
+              Math.max(
+                0,
+                (track as HTMLElement).scrollWidth - root.clientWidth + 100,
+              );
             gsap.to(track, {
-              x: () =>
-                -Math.max(
-                  0,
-                  (track as HTMLElement).scrollWidth - root.clientWidth + 100,
-                ),
+              x: () => -distance(),
               ease: "none",
               scrollTrigger: {
-                trigger: root,
-                start: "top 90px",
-                end: "+=110%",
-                pin: true,
+                // Pin only once the whole card row is on screen (or the
+                // section top reaches the header, whichever comes later),
+                // and give the sideways travel ~1.4px of scroll per px.
+                trigger: track,
+                pin: root,
+                start: () => {
+                  const t = track as HTMLElement;
+                  const fromHeader = root.offsetHeight > window.innerHeight - 90;
+                  return fromHeader && t.offsetHeight + 40 > window.innerHeight - 90
+                    ? `top 90px`
+                    : "bottom bottom-=32px";
+                },
+                end: () => `+=${distance() * 1.4}`,
                 scrub: 1,
                 invalidateOnRefresh: true,
               },
             });
+          }
         }
       },
       root,
@@ -633,15 +644,10 @@ export function StageScene() {
           <Child x={640} y={210} shirt="#8daea5" pose="wave" scale={0.9} />
           {mode === 0 ? (
             <g fill="#e4c77f" data-float>
-              <text x="160" y="130" fontSize="65">
-                â™ª
-              </text>
-              <text x="710" y="180" fontSize="55">
-                â™«
-              </text>
-              <text x="530" y="80" fontSize="50">
-                â™ª
-              </text>
+              {/* Drawn notes (♪ ♫ ♪) — font glyphs here were mis-encoded. */}
+              <path transform="translate(160 70) scale(1.6)" d="M14 2v24.5A6.5 5 0 1 1 10 22V8l14 4V6z" />
+              <path transform="translate(705 120) scale(1.5)" d="M10 6l22-5v26a6 4.6 0 1 1-4-4.2V10L14 13v18a6 4.6 0 1 1-4-4.2z" />
+              <path transform="translate(530 30) scale(1.3)" d="M14 2v24.5A6.5 5 0 1 1 10 22V8l14 4V6z" />
             </g>
           ) : mode === 1 ? (
             <g fill="none" stroke="#e4c77f" strokeWidth="3">

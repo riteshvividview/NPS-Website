@@ -1,0 +1,373 @@
+.board {
+  --board-accent: #a16c44;
+  --board-ink: #1c2b22;
+  --board-paper: #fffdf8;
+  --board-bg: transparent;
+  position: relative;
+  padding: 100px max(6vw, 24px);
+  background: var(--board-bg);
+  color: var(--board-ink);
+  isolation: isolate;
+}
+.dark {
+  --board-ink: #f4efe4;
+  --board-paper: #fbf7ee;
+  /* Sits on the host page's own dark surface. */
+  --board-bg: transparent;
+}
+.head {
+  max-width: 900px;
+  margin-bottom: 56px;
+}
+.eyebrow {
+  display: block;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--board-accent);
+  margin-bottom: 18px;
+}
+.head h2 {
+  font-family: var(--font-fraunces), sans-serif;
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin: 0 0 20px;
+}
+.head p {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 620px;
+  margin: 0;
+  opacity: 0.82;
+}
+.head a {
+  color: inherit;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -20px 0 40px;
+}
+.tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid color-mix(in srgb, var(--board-accent) 45%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.tabs button small {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 10px;
+  opacity: 0.7;
+}
+.tabs button[aria-selected="true"] {
+  background: var(--board-accent);
+  border-color: var(--board-accent);
+  color: #fffdf8;
+}
+.tabs button:hover:not([aria-selected="true"]) {
+  background: color-mix(in srgb, var(--board-accent) 12%, transparent);
+}
+.grid li {
+  animation: frameIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.grid li:nth-child(2) { animation-delay: 0.05s; }
+.grid li:nth-child(3) { animation-delay: 0.1s; }
+.grid li:nth-child(4) { animation-delay: 0.15s; }
+.grid li:nth-child(5) { animation-delay: 0.2s; }
+.grid li:nth-child(6) { animation-delay: 0.25s; }
+@keyframes frameIn {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@media (max-width: 699px) {
+  .tabs {
+    margin: -10px 0 28px;
+    gap: 8px;
+  }
+  .tabs button {
+    padding: 8px 13px;
+    font-size: 12.5px;
+  }
+}
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 14px;
+}
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 28px;
+  }
+  .frame:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.frame {
+  position: relative;
+  outline: none;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.frame figure {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--board-paper);
+  padding: 8px 8px 0;
+  border-radius: 4px;
+  box-shadow:
+    0 1px 0 #0000000d,
+    0 14px 30px -18px #1c2b2266;
+  transition: box-shadow 0.6s ease;
+}
+.media {
+  position: relative;
+  flex: 1;
+  aspect-ratio: var(--board-aspect, 3 / 2);
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(45deg, #00000006 0 6px, transparent 6px 12px),
+    #efe9dc;
+  border-radius: 2px;
+}
+.media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.6s ease;
+}
+.frame figcaption {
+  display: grid;
+  gap: 2px;
+  padding: 10px 4px 12px;
+  color: #1c2b22;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.frame figcaption small {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--board-accent);
+}
+.pin {
+  position: absolute;
+  z-index: 2;
+  top: -9px;
+  left: 50%;
+  width: 54px;
+  height: 18px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: color-mix(in srgb, var(--board-accent) 30%, #fff8e0);
+  opacity: 0.85;
+  clip-path: polygon(3% 0, 97% 6%, 100% 100%, 0 94%);
+}
+
+@media (hover: hover) {
+  .frame:hover {
+    transform: rotate(0deg) translateY(-8px) scale(1.03);
+    z-index: 3;
+  }
+  .frame:hover figure {
+    box-shadow:
+      0 1px 0 #0000000d,
+      0 30px 50px -22px #1c2b2288;
+  }
+  .frame:hover .media img {
+    transform: scale(1.04);
+  }
+}
+.frame:focus-visible {
+  transform: rotate(0deg) translateY(-8px);
+  z-index: 3;
+}
+.frame:focus-visible figure {
+  outline: 3px solid #b28725;
+  outline-offset: 4px;
+}
+
+.doodles {
+  position: absolute;
+  inset: 40px 0 auto;
+  width: 100%;
+  height: 70%;
+  z-index: -1;
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+@media (max-width: 699px) {
+  .board {
+    padding: 72px 16px;
+  }
+  .head {
+    margin-bottom: 36px;
+  }
+  .frame figure {
+    padding: 5px 5px 0;
+  }
+  .frame figcaption {
+    font-size: 11.5px;
+    padding: 7px 2px 9px;
+  }
+  .frame figcaption small {
+    font-size: 8.5px;
+  }
+  .pin {
+    width: 38px;
+    height: 13px;
+    top: -6px;
+  }
+}
+
+/* ---- mosaic: flat tiles, caption rises over the photo on hover ---- */
+.mosaic .frame {
+  transform: none;
+}
+.mosaic .pin {
+  display: none;
+}
+.mosaic .frame figure {
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0e211b;
+  box-shadow: none;
+}
+.mosaic .media {
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 50% 40%, #ffffff12, transparent 70%),
+    #0e211b;
+}
+.mosaic .frame figcaption {
+  color: #f7f3ea;
+  background: #0e211b;
+  padding: 10px 12px 12px;
+}
+@media (hover: hover) {
+  .mosaic .frame figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    background: linear-gradient(transparent, #0e211bee 45%);
+    padding: 34px 16px 14px;
+    translate: 0 100%;
+    transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .mosaic .frame:hover figcaption,
+  .mosaic .frame:focus-visible figcaption {
+    translate: 0 0;
+  }
+  .mosaic .frame:hover {
+    transform: translateY(-6px);
+  }
+  .mosaic .frame::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 15px;
+    border: 1px solid var(--board-accent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .mosaic .frame:hover::after {
+    opacity: 0.9;
+  }
+}
+
+/* ---- polaroid: upright white cards that fan apart on hover ---- */
+.polaroid .pin {
+  display: none;
+}
+.polaroid .frame {
+  transform: rotate(calc(var(--tilt, 0deg) * 0.5));
+}
+.polaroid .frame figure {
+  padding: 10px 10px 0;
+  border-radius: 6px;
+}
+.polaroid .frame figcaption {
+  text-align: center;
+  font-family: var(--font-fraunces), serif;
+  font-size: 15px;
+  padding: 12px 4px 16px;
+}
+.polaroid .frame figcaption small {
+  font-family: var(--font-ibm-plex-mono), monospace;
+}
+@media (min-width: 700px) {
+  .polaroid .frame:first-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+/* Polaroids never dim. On hover only the inner print moves, so the hover
+   area (the tilted li) stays put and can't slip out from under the cursor
+   and flicker. */
+.polaroid .frame {
+  opacity: 1;
+  filter: none;
+}
+.polaroid .frame figure {
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease;
+}
+@media (hover: hover) {
+  .polaroid .frame:hover {
+    transform: rotate(calc(var(--tilt, 0deg) * 0.5));
+  }
+  .polaroid .frame:hover figure {
+    transform: rotate(calc(var(--tilt, 0deg) * -0.5)) translateY(-8px) scale(1.03);
+  }
+}
+@media (max-width: 699px) {
+  .polaroid .frame figcaption {
+    font-size: 12.5px;
+    padding: 8px 2px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .media img {
+    transition: none;
+  }
+}

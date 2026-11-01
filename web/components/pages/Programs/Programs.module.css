@@ -453,6 +453,160 @@
   font-size: 21px;
   font-weight: 400;
 }
+.introFigure {
+  position: relative;
+  margin: 36px 0 0;
+}
+.introFigure > span {
+  position: relative;
+  display: block;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--tint);
+  box-shadow: 0 24px 50px -30px #1c2b2280;
+}
+.introFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.introFigure:hover img {
+  transform: scale(1.03);
+}
+.introFigure svg {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 64px;
+  fill: none;
+  stroke: #b99444;
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.introFigure svg circle {
+  fill: #b99444;
+  stroke: none;
+}
+.introFigure figcaption {
+  margin-top: 12px;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+@media (max-width: 640px) {
+  .introFigure svg {
+    top: -14px;
+    left: -10px;
+    width: 44px;
+  }
+}
+.bandCite {
+  margin-top: 34px !important;
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-size: 18px !important;
+  color: #edcb72 !important;
+}
+.introPortrait {
+  max-width: 340px;
+}
+.photoFan {
+  margin-top: 40px;
+}
+.photoFan > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 520px;
+  padding: 10px 0 0 10px;
+}
+.photoFan > div > span {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  padding: 6px;
+  background: #fffdf8;
+  border-radius: 6px;
+  box-shadow: 0 16px 30px -18px #1c2b2288;
+  transition: transform 0.25s ease-out;
+}
+/* --fan (0 → 1, set by FanScroll as the fan scrolls into view) takes the
+   prints from a tight stack to a spread, slightly lifted hand. */
+.photoFan > div > span:nth-child(1) {
+  transform: translateX(calc(95% - var(--fan, 1) * 99%)) rotate(calc(-12deg + var(--fan, 1) * 8deg));
+  z-index: 1;
+}
+.photoFan > div > span:nth-child(2) {
+  transform: translateY(calc(var(--fan, 1) * -10%)) rotate(calc(4deg - var(--fan, 1) * 4deg)) scale(calc(0.94 + var(--fan, 1) * 0.11));
+  z-index: 2;
+}
+.photoFan > div > span:nth-child(3) {
+  transform: translateX(calc(-95% + var(--fan, 1) * 99%)) rotate(calc(14deg - var(--fan, 1) * 9deg));
+  z-index: 1;
+}
+.photoFan img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 3px;
+  background: var(--tint);
+}
+.photoFan small {
+  display: block;
+  margin-top: 18px;
+  color: var(--accent);
+}
+.activityPhotos > div {
+  justify-content: flex-start;
+  gap: 12px;
+  overflow: hidden;
+}
+.activityImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 10px;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 20%, #ffffff90, transparent 60%),
+    var(--tint);
+}
+.activityImage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.5s ease;
+}
+.activityImage::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1.5px dashed #ffffffcc;
+  border-radius: 12px;
+  opacity: 0;
+  scale: 1.04;
+  transition: opacity 0.4s ease, scale 0.6s ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .activityPhotos > div:hover .activityImage img {
+    transform: scale(1.06) rotate(-1.5deg);
+  }
+  .activityPhotos > div:hover .activityImage::after {
+    opacity: 1;
+    scale: 1;
+  }
+  .activityPhotos > div:hover strong {
+    color: var(--accent);
+  }
+}
 .tool {
   background: #fff9;
   border: 1px solid #214a3028;
@@ -539,6 +693,37 @@
   display: block;
   width: max-content;
 }
+/* Level, endless marquee: stays inside the band at every width. */
+.marquee {
+  display: flex !important;
+  animation: marquee 32s linear infinite;
+}
+.marquee > span {
+  display: flex !important;
+}
+.marquee > span > span {
+  display: inline-flex !important;
+  align-items: center;
+}
+.marquee i {
+  font-style: normal;
+  font-size: 0.45em;
+  color: #c08a3e;
+  margin: 0 0.9em;
+}
+.ribbon:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
 .dark {
   --accent: #e5bd66;
   --tint: #e8dec4;
@@ -588,36 +773,37 @@
 .specialHero h1 {
   font-size: clamp(55px, 7.1vw, 112px);
 }
+/* Warm cream with a soft sunrise behind the record (was flat mustard). */
 .ccaHero {
-  background: #e9b85c;
-  --accent: #4b613f;
+  background:
+    radial-gradient(circle at 78% 55%, #f0c76f 0%, #f3d699 22%, transparent 48%),
+    linear-gradient(165deg, #f8f0de 0%, #f3e3bf 100%);
+  --accent: #9a5b2a;
+}
+.ccaHero h1 {
+  color: #1c3326;
+}
+.ccaHero h1 em {
+  color: #b0652c;
 }
 .ccaHero .eyebrow {
-  color: #28432d;
+  color: #9a5b2a;
 }
 /* Each opening has its own composition, as well as its own illustration. */
 @media (min-width: 1100px) {
+  /* Copy left, record right — the record is always fully in view. */
   .ccaHero {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1.25fr 1fr;
     overflow: hidden;
     min-height: 100svh;
     align-content: center;
-    padding-bottom: 100px;
-  }
-  .ccaHero .heroCopy {
-    max-width: 1100px;
   }
   .ccaHero h1 {
-    font-size: clamp(85px, 8vw, 135px);
-    max-width: 1050px;
+    font-size: clamp(64px, 6.2vw, 110px);
   }
   .ccaHero .art {
-    position: absolute;
-    right: -5%;
-    bottom: -19%;
-    width: 42%;
-    opacity: .92;
-    z-index: -1;
+    max-width: 520px;
+    justify-self: center;
   }
   .ccaHero .heroCopy > p {
     max-width: 500px;
@@ -664,6 +850,44 @@
   .routeHero {
     border-bottom: 1px dashed #b4bcae;
   }
+}
+.calendarCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 44px;
+  padding: 16px 24px 16px 18px;
+  border: 1px solid #ffffff40;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.calendarCard svg {
+  width: 44px;
+  flex: none;
+  fill: none;
+  stroke: #edcb72;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.calendarCard circle {
+  fill: #edcb72;
+  stroke: none;
+}
+.calendarCard span {
+  display: grid;
+  gap: 4px;
+}
+.calendarCard small {
+  color: #e9cc84;
+}
+.calendarCard strong {
+  font-weight: 400;
+  font-size: 17px;
+}
+.calendarCard:hover {
+  background: #ffffff14;
+  transform: translateY(-2px);
 }
 .timeline {
   display: grid;
@@ -934,6 +1158,266 @@
 .section a:not(.button):hover {
   text-decoration-thickness: 2px;
 }
+.portraits {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 30px;
+  min-height: 300px;
+  align-items: flex-end;
+  padding: 26px 0 0 4px;
+}
+.portrait {
+  margin: 0;
+  display: grid;
+  /* Clears the 10px offset shadow block before the name. */
+  gap: 26px;
+  width: min(190px, calc(50% - 11px));
+}
+.portrait > span {
+  position: relative;
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e9dfc8;
+  box-shadow: 10px 10px 0 #e3d6b8, 0 24px 40px -26px #1c2b2299;
+  transition: transform 0.35s ease-out, box-shadow 0.5s ease;
+  will-change: transform;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.portrait figcaption {
+  display: grid;
+  gap: 3px;
+  line-height: 1.3;
+}
+.portrait strong {
+  font-weight: 500;
+  font-size: 15px;
+}
+.portrait small {
+  font-size: 10px !important;
+  color: #8b6a2d;
+}
+.portrait > span:hover {
+  box-shadow: 14px 14px 0 #d8c69c, 0 30px 50px -24px #1c2b22aa;
+}
+/* Parallax decoration behind the portraits. */
+.decor {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.decor > * {
+  position: absolute;
+  will-change: translate;
+}
+.decorBlob {
+  width: 210px;
+  height: 210px;
+  left: 30px;
+  top: 10px;
+  border-radius: 46% 54% 58% 42% / 52% 40% 60% 48%;
+  background: radial-gradient(circle at 35% 35%, #f3e3b8, #e8d6a8 60%, transparent 72%);
+  opacity: 0.75;
+  animation: blobMorph 14s ease-in-out infinite alternate;
+}
+.decorRing {
+  width: 120px;
+  right: 8%;
+  top: -10px;
+  fill: none;
+  stroke: #b99444;
+  stroke-width: 1.4;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  animation: sealSpin 30s linear infinite;
+}
+.decorSpark {
+  width: 26px;
+  left: -6px;
+  top: 40px;
+  fill: none;
+  stroke: #c99a3b;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.decorPlane {
+  width: 58px;
+  right: 2%;
+  bottom: 40%;
+  fill: none;
+  stroke: #25533b;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.decorTrail {
+  stroke-dasharray: 3 5;
+  opacity: 0.6;
+}
+.decor0 .decorBlob {
+  left: 0;
+  top: 30px;
+}
+.decor0 .decorPlane,
+.decor2 .decorRing {
+  display: none;
+}
+.decor1 .decorBlob {
+  left: 35%;
+  top: 0;
+  width: 240px;
+  height: 240px;
+}
+.decor1 .decorSpark {
+  left: auto;
+  right: 0;
+  top: 70%;
+}
+.decor2 .decorBlob {
+  left: 10px;
+  top: 20px;
+  background: radial-gradient(circle at 40% 40%, #d7e4d2, #c8d8c0 60%, transparent 72%);
+}
+.decor2 .decorPlane {
+  right: 18%;
+  bottom: auto;
+  top: 6px;
+}
+@keyframes blobMorph {
+  to {
+    border-radius: 58% 42% 40% 60% / 42% 58% 44% 56%;
+    rotate: 25deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .decorBlob,
+  .decorRing {
+    animation: none;
+  }
+}
+.founderSeal {
+  width: 190px;
+  fill: none;
+  stroke: #b99444;
+  stroke-width: 1.5;
+  animation: sealSpin 40s linear infinite;
+}
+.founderSeal text {
+  fill: #7a5c26;
+  stroke: none;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+}
+.founderSeal .sealYear {
+  font-family: var(--font-fraunces), serif;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+@keyframes sealSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .founderSeal {
+    animation: none;
+  }
+}
+.facultyGrid {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.facultyGrid li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 20px 18px 22px;
+  border: 1px solid #28493626;
+  border-radius: 16px;
+  background: #fffdf8;
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+.facultyGrid li:hover {
+  transform: translateY(-4px);
+  border-color: #c5a254;
+}
+.facultyGrid svg {
+  width: 34px;
+  margin-bottom: 14px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.facultyGrid b {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-family: var(--font-fraunces), serif;
+  font-weight: 400;
+  font-size: 30px;
+  color: #a16c44;
+  line-height: 1;
+  text-align: right;
+}
+.facultyGrid b small {
+  display: block;
+  font-size: 8.5px !important;
+}
+.facultyGrid strong {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.facultyGrid span {
+  font-size: 13px;
+  opacity: 0.75;
+}
+@media (max-width: 1100px) {
+  .facultyGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .facultyGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .facultyGrid li {
+    padding: 16px 12px 16px;
+  }
+  .facultyGrid b {
+    font-size: 24px;
+    right: 12px;
+  }
+  .facultyGrid strong {
+    font-size: 13.5px;
+  }
+  .portraits {
+    min-height: 0;
+    gap: 16px;
+  }
+  .portrait,
+  .founderSeal {
+    width: calc(50% - 8px);
+    max-width: 170px;
+  }
+}
 .galleryNote {
   height: 2px;
   background: linear-gradient(90deg, #c5a254, transparent);
@@ -1203,5 +1687,276 @@
   }
   .seed[data-grown="true"] > span {
     transform: none;
+  }
+}
+/* ISC: tighter rhythm between sections; back-to-back sections on the same
+   light surface don't double their padding. */
+.dark .section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.dark .lightSection + .lightSection {
+  padding-top: 16px;
+}
+@media (max-width: 640px) {
+  .dark .section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .dark .lightSection + .lightSection {
+    padding-top: 8px;
+  }
+}
+
+/* Primary hero: polaroids pinned around the discovery wheel. Each sits on
+   its own parallax layer (data-parallax), floats, and straightens on hover. */
+.heroArtWrap {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  justify-self: center;
+}
+.heroArtWrap > .art,
+.heroArtWrap > div:not(.heroPolaroid) {
+  max-width: none;
+}
+.heroPolaroid {
+  position: absolute;
+  z-index: 3;
+  width: 30%;
+  margin: 0;
+  padding: 7px 7px 0;
+  background: #fffdf8;
+  border-radius: 4px;
+  box-shadow: 0 22px 36px -20px #1c2b2299;
+  animation: polaroidIn 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.heroPolaroid::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -9px;
+  left: 50%;
+  width: 48px;
+  height: 16px;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: #e5bd66b0;
+}
+.heroPolaroid > span {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #efe7d6;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.heroPolaroid img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: polaroidFloat 6s ease-in-out infinite;
+}
+.heroPolaroid figcaption {
+  padding: 7px 2px 10px;
+  text-align: center;
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #2a3b30;
+}
+.heroPolaroid:nth-of-type(1) {
+  left: -8%;
+  top: 2%;
+  rotate: -9deg;
+  animation-delay: 0.5s;
+}
+.heroPolaroid:nth-of-type(2) {
+  right: -6%;
+  top: 34%;
+  rotate: 8deg;
+  animation-delay: 0.7s;
+}
+/* Sits above the wheel's caption line, never on it. */
+.heroPolaroid:nth-of-type(3) {
+  left: -9%;
+  bottom: 17%;
+  rotate: 5deg;
+  animation-delay: 0.9s;
+}
+.heroPolaroid {
+  transition: rotate 0.5s cubic-bezier(0.2, 1.3, 0.4, 1), scale 0.5s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.heroPolaroid:hover {
+  rotate: 0deg;
+  scale: 1.1;
+  z-index: 5;
+}
+.heroPolaroid:hover > span {
+  transform: scale(1.03);
+}
+@keyframes polaroidIn {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes polaroidFloat {
+  50% {
+    transform: translateY(-3px) scale(1.02);
+  }
+}
+@media (max-width: 899px) {
+  .heroArtWrap {
+    max-width: 460px;
+    margin: 20px auto 30px;
+  }
+}
+@media (max-width: 520px) {
+  .heroPolaroid {
+    width: 32%;
+    padding: 5px 5px 0;
+  }
+  .heroPolaroid:nth-of-type(1) {
+    left: -3%;
+  }
+  .heroPolaroid:nth-of-type(2) {
+    right: -3%;
+  }
+  .heroPolaroid:nth-of-type(3) {
+    left: -3%;
+    bottom: 20%;
+  }
+  .heroPolaroid figcaption {
+    font-size: 11px;
+    padding: 5px 2px 7px;
+  }
+  .heroPolaroid::before {
+    width: 34px;
+    height: 12px;
+    top: -6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroPolaroid,
+  .heroPolaroid img {
+    animation: none;
+  }
+}
+
+/* CCA record: grooves spin slowly under a fixed light sheen. */
+.ccaHero .vinyl {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 18px 26px 0 #e3b45c, 0 40px 70px -30px #5a3a1488;
+}
+.ccaHero .vinyl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #172f25 0 4px, #254436 5px 6px);
+  animation: vinylSpin 14s linear infinite;
+}
+.ccaHero .vinyl::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 30deg, transparent 0 18%, #ffffff1c 24%, transparent 30% 68%, #ffffff12 74%, transparent 80%);
+  pointer-events: none;
+}
+.ccaHero .vinyl {
+  isolation: isolate;
+  background: #172f25;
+}
+@keyframes vinylSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (max-width: 1099px) {
+  .ccaHero .art {
+    max-width: 440px;
+    justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ccaHero .vinyl::before {
+    animation: none;
+  }
+}
+
+/* Tighter vertical rhythm on every program page; when two sections share
+   the same plain background, the second doesn't add its own top padding. */
+.page .section {
+  padding-top: 84px;
+  padding-bottom: 84px;
+}
+.page .intro:not([style]) + .section:not(.band):not(.lightSection):not([style]):not(.cover) {
+  padding-top: 0;
+}
+@media (max-width: 640px) {
+  .page .section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}
+
+/* Primary hero, tablet & phone: keep the wheel a wheel (labels around the
+   rim, scaled to the wheel's own width) instead of the flat label row, and
+   shrink it so the polaroids sit on its outer edge, not on the labels. */
+@media (max-width: 1100px) {
+  .heroArtWrap .wheel {
+    display: grid;
+    padding: 0;
+    gap: 0;
+    container-type: inline-size;
+  }
+  .heroArtWrap .wheel > span {
+    position: absolute;
+    left: calc(50% - 32px);
+    top: calc(50% - 7px);
+    width: 64px;
+    font-size: clamp(8px, 2.6cqw, 11px);
+  }
+  .heroArtWrap .wheel > span:nth-child(1) { transform: rotate(0deg) translateY(-36cqw) !important; }
+  .heroArtWrap .wheel > span:nth-child(2) { transform: rotate(60deg) translateY(-36cqw) !important; }
+  .heroArtWrap .wheel > span:nth-child(3) { transform: rotate(120deg) translateY(-36cqw) !important; }
+  .heroArtWrap .wheel > span:nth-child(4) { transform: rotate(180deg) translateY(-36cqw) !important; }
+  .heroArtWrap .wheel > span:nth-child(5) { transform: rotate(240deg) translateY(-36cqw) !important; }
+  .heroArtWrap .wheel > span:nth-child(6) { transform: rotate(300deg) translateY(-36cqw) !important; }
+  .heroArtWrap .wheel > b {
+    width: 44%;
+    font-size: clamp(30px, 9cqw, 56px);
+  }
+}
+@media (max-width: 899px) {
+  .heroArtWrap > .art {
+    width: 76%;
+    min-height: 0;
+    margin: 0 auto;
+  }
+  .heroArtWrap .wheel {
+    border-width: 8px;
+  }
+  .heroPolaroid {
+    width: 27%;
+  }
+  .heroPolaroid:nth-of-type(1) {
+    left: -2%;
+    top: -4%;
+  }
+  .heroPolaroid:nth-of-type(2) {
+    right: -2%;
+    top: 30%;
+  }
+  .heroPolaroid:nth-of-type(3) {
+    left: -2%;
+    bottom: 12%;
   }
 }

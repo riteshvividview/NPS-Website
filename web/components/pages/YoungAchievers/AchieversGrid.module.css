@@ -71,3 +71,28 @@
 .section { padding-top:48px; scroll-margin-top:100px; }.filterRow { justify-content:flex-start; max-width:1180px; margin-left:auto; margin-right:auto; padding-bottom:24px; border-bottom:1px solid #d7dbcf; }.filterBtn { min-height:44px; }.grid { gap:24px; }
 
 .section{position:relative;background:#f7f3ea;padding-top:70px;z-index:2}.resultCount{max-width:1180px;margin:0 auto 24px;font:11px var(--font-ibm-plex-mono);letter-spacing:.08em;color:#65705b}.filterRow{position:sticky;top:85px;z-index:5;padding:14px;background:#f7f3eaf0;backdrop-filter:blur(12px);border:1px solid #d9d9c9;border-radius:4px}.grid{gap:26px}.filterBtn{border-radius:3px}@media(min-width:1100px){.grid>button:nth-child(3n+2){margin-top:35px}}@media(max-width:640px){.filterRow{top:74px;gap:6px;padding:8px}.filterBtn{font-size:11px;padding:8px 12px}.section{padding-top:35px}}
+/* Photo cards pair up on phones instead of stacking one per row. */
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+/* Segmented filter: one rounded track, a dark pill that slides to the
+   active tab, icons and counts on every tab. */
+.filterRow{position:sticky;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px;width:max-content;max-width:100%;margin:0 auto 34px;padding:6px;background:#fffaf0e8;border:1px solid #1c332618;border-radius:999px;box-shadow:0 14px 30px -22px #1c332666}
+.pill{position:absolute;left:0;top:0;border-radius:999px;background:#1f3a24;box-shadow:0 8px 18px -8px #1f3a24aa;transition:transform .5s cubic-bezier(.3,1.3,.5,1),width .5s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+.filterBtn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:9px 18px;border:0;border-radius:999px;background:transparent;font-size:13.5px;font-weight:600;color:#1c3326;transition:color .3s ease}
+.filterBtn:hover{transform:none;color:#a56531}
+.filterBtn.isActive,.filterBtn.isActive:hover{background:transparent;color:#fbeed2}
+.filterBtn i{font-size:12px;opacity:.8}
+.filterBtn small{display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#1c33260f;font:600 10px var(--font-ibm-plex-mono);transition:background .3s ease,color .3s ease}
+.filterBtn.isActive small{background:#e5bd66;color:#1f3a24}
+.resultCount{text-align:center}
+.grid{perspective:1200px}
+@media(max-width:640px){
+  .filterRow{gap:2px;padding:4px;border-radius:22px;justify-content:center}
+  .filterBtn{min-height:36px;padding:7px 11px;gap:6px;font-size:11.5px}
+  .filterBtn small{min-width:17px;height:17px;font-size:9px}
+  .pill{border-radius:18px}
+}

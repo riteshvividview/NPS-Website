@@ -51,9 +51,25 @@ export default function LetterSection({ content }: { content: PrincipalsWelcomeC
         ))}
 
         <div className={`${styles.signature} js-reveal`}>
-          <p className={styles.signoff}>{content.signoff}</p>
-          <p className={styles.signatureName}>{content.signatureName}</p>
-          <p className={styles.signatureTitle}>{content.signatureTitle}</p>
+          <figure className={styles.portrait}>
+            <svg className={styles.clip} viewBox="0 0 24 60" aria-hidden>
+              <path d="M8 44V12a4 4 0 0 1 8 0v36a7 7 0 0 1-14 0V16" />
+            </svg>
+            <span>
+              <Image
+                src="/page-images/principals-welcome/principal-jivitesh-reddy-s-image.webp"
+                alt={content.signatureName}
+                width={336}
+                height={433}
+                sizes="150px"
+              />
+            </span>
+          </figure>
+          <div>
+            <p className={styles.signoff}>{content.signoff}</p>
+            <p className={styles.signatureName}>{content.signatureName}</p>
+            <p className={styles.signatureTitle}>{content.signatureTitle}</p>
+          </div>
         </div>
       </RevealOnScroll>
     </section>

@@ -1,0 +1,474 @@
+/* Hero backdrop: a rising horizon glow, faint arcs and drifting dust. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.backdrop::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -70%;
+  width: 160%;
+  aspect-ratio: 1;
+  translate: -50% calc(var(--isc-p, 0) * -18%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 0%, #2d6a52 0%, #1d4a3a 25%, transparent 55%);
+  opacity: 0.8;
+}
+.backdrop svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #e5bd66;
+  stroke-width: 1;
+  opacity: 0.12;
+  translate: 0 calc(var(--isc-p, 0) * 80px);
+}
+.dust {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e5bd66;
+  opacity: 0.5;
+  animation: dust 14s linear infinite;
+}
+.copy {
+  translate: 0 calc(var(--isc-p, 0) * 90px);
+  opacity: calc(1 - var(--isc-p, 0) * 1.4);
+}
+.copy h1 {
+  animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.copy h1 em {
+  display: inline-block;
+  background: linear-gradient(100deg, #e5bd66 20%, #fff1c4 40%, #e5bd66 60%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s ease-in-out 1.2s infinite;
+}
+.copy > p,
+.copy > div {
+  animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 34px;
+  animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
+}
+.chips span {
+  padding: 7px 13px;
+  border: 1px solid #e5bd6650;
+  border-radius: 999px;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #e9dcb6;
+  background: #ffffff08;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.chips span:hover {
+  background: #e5bd6622;
+  border-color: #e5bd66;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes shimmer {
+  0%,
+  60%,
+  100% {
+    background-position: 100% 0;
+  }
+  30% {
+    background-position: 0 0;
+  }
+}
+@keyframes dust {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-420px) translateX(40px);
+    opacity: 0;
+  }
+}
+@media (max-width: 640px) {
+  .chips {
+    margin-top: 26px;
+  }
+  .chips span {
+    font-size: 9px;
+    padding: 6px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy h1,
+  .copy > p,
+  .copy > div,
+  .chips,
+  .dust,
+  .copy h1 em {
+    animation: none;
+  }
+}
+
+
+/* No cursor-follow glow on the ISC opening. */
+.hero::before {
+  display: none;
+}
+
+/* ---- Hero art: a sticker board around one taped photo ---- */
+.art {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1;
+  justify-self: center;
+  opacity: calc(1 - var(--isc-p, 0) * 0.85);
+}
+
+.frame {
+  position: absolute;
+  z-index: 2;
+  left: 9%;
+  top: 17%;
+  width: 82%;
+  margin: 0;
+  padding: 10px 10px 0;
+  background: #fbf7ec;
+  border-radius: 6px;
+  rotate: -2deg;
+  box-shadow: 0 34px 60px -28px #000000b0;
+  translate: 0 calc(var(--isc-p, 0) * -40px);
+  animation: frameIn 1s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.3s both;
+}
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #e8e1cf;
+}
+.slide,
+.slidePrev,
+.slideFirst,
+.slideOn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.slide {
+  opacity: 0;
+  z-index: 0;
+}
+/* First photo on load: no fade, the frame entrance already animates it. */
+.slideFirst,
+.slidePrev {
+  opacity: 1;
+  z-index: 1;
+}
+.slideOn {
+  opacity: 1;
+  z-index: 2;
+  animation: slideIn 1s ease both;
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+.frame figcaption {
+  padding: 10px 4px 12px;
+  text-align: center;
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #193c32;
+  animation: rise 0.6s ease both;
+}
+.tape {
+  position: absolute;
+  z-index: 3;
+  top: -12px;
+  left: 50%;
+  width: 92px;
+  height: 24px;
+  translate: -50% 0;
+  rotate: 3deg;
+  background: #e5bd66b8;
+  clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%);
+}
+
+.sticker {
+  position: absolute;
+  display: block;
+  touch-action: auto;
+  user-select: none;
+  /* Scroll parallax at this sticker's own depth, plus any drag offset. */
+  translate: var(--dx) calc(var(--dy) + var(--isc-p, 0) * var(--depth) * -110px);
+  rotate: var(--rot);
+  animation: slap 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) var(--delay) both;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sticker {
+    cursor: grab;
+  }
+}
+.stickerInner {
+  display: block;
+  animation: float var(--float) ease-in-out calc(var(--delay) + 0.7s) infinite;
+  filter: drop-shadow(0 10px 14px #00000055);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1),
+    filter 0.35s ease;
+}
+.stickerInner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.sticker:hover .stickerInner {
+  transform: scale(1.12) rotate(-4deg);
+  filter: drop-shadow(0 22px 22px #00000066);
+  animation-play-state: paused;
+}
+.isDragging {
+  cursor: grabbing;
+  animation: none;
+}
+.isDragging .stickerInner {
+  transform: scale(1.18) rotate(6deg);
+  filter: drop-shadow(0 30px 26px #00000077);
+  animation: none;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: -46px;
+  translate: -50% 0;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #c9d4c8;
+  animation: rise 0.8s ease 3s both;
+}
+.hint svg {
+  width: 18px;
+  fill: none;
+  stroke: #e5bd66;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: nudge 2s ease-in-out 3.5s infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hint {
+    display: inline-flex;
+  }
+}
+
+@keyframes frameIn {
+  from {
+    opacity: 0;
+    scale: 0.85;
+    rotate: -8deg;
+  }
+}
+@keyframes slap {
+  0% {
+    opacity: 0;
+    scale: 1.8;
+    rotate: calc(var(--rot) + 25deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+@keyframes nudge {
+  50% {
+    transform: translate(4px, -3px) rotate(8deg);
+  }
+}
+
+@media (max-width: 899px) {
+  .art {
+    max-width: 480px;
+    margin: 30px auto 20px;
+  }
+}
+@media (max-width: 480px) {
+  .frame {
+    padding: 6px 6px 0;
+  }
+  .frame figcaption {
+    font-size: 12px;
+    padding: 7px 2px 9px;
+  }
+  .tape {
+    width: 64px;
+    height: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .sticker,
+  .stickerInner,
+  .hint,
+  .hint svg,
+  .slideOn,
+  .frame figcaption {
+    animation: none;
+  }
+}
+
+/* ---- Click/tap a sticker: a squishy jelly bounce, plus a confetti burst ---- */
+.isPopped {
+  animation: jelly 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes jelly {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.25, 0.8);
+  }
+  40% {
+    transform: scale(0.85, 1.2) translateY(-10px);
+  }
+  60% {
+    transform: scale(1.1, 0.92);
+  }
+  80% {
+    transform: scale(0.97, 1.04) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.burst {
+  position: absolute;
+  z-index: 30;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.burst i {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--c);
+  animation: confetti 0.95s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+.burst .sparkle {
+  width: 12px;
+  height: 12px;
+  left: -6px;
+  top: -6px;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.burst b {
+  position: absolute;
+  left: -30px;
+  top: -30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #e5bd66;
+  animation: shock 0.6s ease-out forwards;
+}
+@keyframes confetti {
+  0% {
+    transform: rotate(var(--a)) translateX(0) scale(0.4);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--a)) translateX(var(--d)) translateY(26px) rotate(220deg) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes shock {
+  from {
+    scale: 0.2;
+    opacity: 0.9;
+  }
+  to {
+    scale: 2.2;
+    opacity: 0;
+  }
+}
+
+/* ---- Phones: a calmer board with four corner stickers ---- */
+@media (max-width: 640px) {
+  .desktopOnly {
+    display: none;
+  }
+  .art {
+    max-width: 400px;
+    margin: 36px auto 10px;
+  }
+  .frame {
+    left: 6%;
+    top: 18%;
+    width: 88%;
+  }
+  /* Keep the four corner stickers inside the screen gutter. */
+  .sticker {
+    width: 23% !important;
+  }
+  .sticker:nth-child(2) {
+    left: -1% !important;
+    top: 4% !important;
+  }
+  .sticker:nth-child(4) {
+    right: -1% !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .isPopped,
+  .burst i,
+  .burst b {
+    animation-duration: 0.01s;
+  }
+}

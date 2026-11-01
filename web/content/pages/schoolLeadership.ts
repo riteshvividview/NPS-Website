@@ -41,6 +41,7 @@ export const schoolLeadershipContent: SchoolLeadershipContent = {
   leaders: [
     {
       key: "director",
+      photo: "/page-images/school-leadership/jivitesh-reddy.webp",
       name: "Mr. B. Jivitesh Reddy",
       title: "Director, Niraj Educational Society",
       qualifications: "B.E.",
@@ -52,6 +53,7 @@ export const schoolLeadershipContent: SchoolLeadershipContent = {
     },
     {
       key: "lakshmi-krishnan",
+      photo: "/page-images/school-leadership/lakshmi-krishnan.webp",
       name: "Dr. (Mrs.) Lakshmi Krishnan",
       title: "Vice Principal — Senior School",
       qualifications: "M.Sc., M.Phil., Ph.D., B.Ed.",
@@ -64,8 +66,10 @@ export const schoolLeadershipContent: SchoolLeadershipContent = {
     },
     {
       key: "sunitha-srinivas",
+      photo: "/page-images/school-leadership/mrs-d-sunitha-srinivas.webp",
       name: "Mrs. D. Sunitha Srinivas",
       title: "Vice Principal",
+      qualifications: "MBA, PGDBM, B.Ed.",
       bio: [
         "She comes with over 20 years of rich administrative and academic experience, with an extensive educational background completing an MBA, PGDBM and B.Ed.",
         "Her experience stretches across various positions and levels of school administration. She is dedicated and passionate about improving and perfecting the nuances for the betterment of the students.",
@@ -74,6 +78,7 @@ export const schoolLeadershipContent: SchoolLeadershipContent = {
     },
     {
       key: "jayalakshmi",
+      photo: "/page-images/school-leadership/t-jayalakshmi.webp",
       name: "T. Jayalakshmi",
       title: "Middle School Co-ordinator & Academic Quality Check",
       qualifications: "M.A. (English Literature), M.Sc. (Botany), B.Ed.",
@@ -85,6 +90,7 @@ export const schoolLeadershipContent: SchoolLeadershipContent = {
     },
     {
       key: "uma-das",
+      photo: "/page-images/school-leadership/uma-das.webp",
       name: "Uma Das",
       title: "Primary Co-ordinator",
       qualifications: "M.A., B.Ed., CIDTT",
@@ -96,6 +102,7 @@ export const schoolLeadershipContent: SchoolLeadershipContent = {
     },
     {
       key: "mitchelle-michael",
+      photo: "/page-images/school-leadership/mitchelle-michael.webp",
       name: "Mrs. Mitchelle Michael",
       title: "Pre-Primary Co-ordinator",
       bio: [

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import styles from "./ResultsArchive.module.css";
 import type { YearResult } from "@/content/pages/studentsAtNps";
@@ -104,7 +105,12 @@ export default function ResultsArchive({
               <p className={styles.blockLabel}>School Toppers</p>
               <ol className={styles.topperList}>
                 {year.toppers.map((t) => (
-                  <li key={t.name}>
+                  <li key={t.name} className={t.photo ? styles.withPhoto : undefined}>
+                    {t.photo && (
+                      <span className={styles.topperPhoto}>
+                        <Image src={t.photo} alt={t.name} width={1120} height={1400} sizes="120px" />
+                      </span>
+                    )}
                     <span className={styles.topperName}>{t.name}</span>
                     <span className={styles.topperDetail}>{t.detail}</span>
                   </li>

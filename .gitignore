@@ -1,3 +1,13 @@
 # Local rollback snapshots and visual review artifacts
 .local-backups/
 .local-previews/
+
+# Source/working material not served by the website (the site only uses web/).
+# Page images are converted into web/public/page-images/ before use.
+/Page Images/
+/assets/
+/organized_images/
+/docs/
+/prototypes/
+/revert/
+/organized_images.zip

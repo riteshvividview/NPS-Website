@@ -7,6 +7,7 @@ import {
   StageScene,
 } from "./LearningScenes";
 import type { ReactNode } from "react";
+import Image from "next/image";
 import ProgramMotion from "./ProgramMotion";
 import ProgramArt from "./ProgramArt";
 import {
@@ -17,6 +18,12 @@ import {
   SubjectPlanner,
   WonderSeed,
 } from "./LearningTools";
+import PhotoBoard, { type BoardPhoto } from "../shared/PhotoBoard";
+import PhotoTabs from "../shared/PhotoTabs";
+import FanScroll from "./FanScroll";
+import CcaHeroArt from "./CcaHeroArt";
+import CcaChips from "./CcaChips";
+import ParallaxRunner from "../shared/ParallaxRunner";
 import s from "./Programs.module.css";
 
 export const programNames: Record<string, string> = {
@@ -37,6 +44,8 @@ function Hero({
   art,
   className = "",
   foot = "LEARN · GROW · BELONG",
+  photos,
+  artNode,
 }: {
   name: string;
   title: ReactNode;
@@ -44,6 +53,10 @@ function Hero({
   art: string;
   className?: string;
   foot?: string;
+  /** Polaroids pinned around the hero illustration (up to three). */
+  photos?: { src: string; caption: string }[];
+  /** Replaces the stock illustration with a custom piece. */
+  artNode?: ReactNode;
 }) {
   return (
     <section className={`${s.hero} ${className}`} data-program-stage data-light>
@@ -58,7 +71,24 @@ function Hero({
           <small>{foot}</small>
         </div>
       </div>
-      <ProgramArt kind={art} />
+      {artNode ? (
+        artNode
+      ) : photos ? (
+        <div className={s.heroArtWrap}>
+          <ParallaxRunner />
+          <ProgramArt kind={art} />
+          {photos.map((p, i) => (
+            <figure key={p.src} className={s.heroPolaroid} data-parallax={["-0.12", "0.1", "-0.06"][i]}>
+              <span>
+                <Image src={p.src} alt={p.caption} width={600} height={600} sizes="(max-width: 899px) 30vw, 14vw" priority={i === 0} />
+              </span>
+              <figcaption>{p.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <ProgramArt kind={art} />
+      )}
     </section>
   );
 }
@@ -74,23 +104,93 @@ export function List({ items }: { items: string[] }) {
 function Activities({
   items,
   title = "Learning, in all its forms.",
+  images,
 }: {
   items: string[];
   title?: string;
+  /** Optional photo per item, in the same order as `items`. */
+  images?: (string | undefined)[];
 }) {
   return (
     <section className={s.section}>
       <span className={s.eyebrow}>BEYOND THE LESSON</span>
       <h2 data-enter>{title}</h2>
-      <div className={s.activityGrid}>
+      <div className={`${s.activityGrid} ${images ? s.activityPhotos : ""}`}>
         {items.map((x, i) => (
           <div key={x} data-enter>
+            {images?.[i] && (
+              <span className={s.activityImage}>
+                <Image
+                  src={images[i]!}
+                  alt={x}
+                  width={600}
+                  height={600}
+                  sizes="(max-width: 700px) 45vw, 30vw"
+                />
+              </span>
+            )}
             <small>EXPERIENCE / {String(i + 1).padStart(2, "0")}</small>
             <strong>{x}</strong>
           </div>
         ))}
       </div>
     </section>
+  );
+}
+/** A single framed photo that slots under intro copy, with a drawn corner flourish. */
+export function IntroFigure({
+  src,
+  alt,
+  caption,
+  width,
+  height,
+  portrait = false,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  /** Tall photos are capped in width so they don't dominate the column. */
+  portrait?: boolean;
+}) {
+  return (
+    <figure className={`${s.introFigure} ${portrait ? s.introPortrait : ""}`} data-enter>
+      <span>
+        <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 900px) 92vw, 45vw" />
+      </span>
+      <svg viewBox="0 0 80 80" aria-hidden>
+        <path d="M6 40C6 20 20 6 40 6M14 40c0-14 12-26 26-26M22 40c0-10 8-18 18-18" />
+        <circle cx="40" cy="40" r="4" />
+      </svg>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+/** Three small prints stacked like a hand of cards; they fan open on hover. */
+export function PhotoFan({
+  photos,
+  width,
+  height,
+  label,
+}: {
+  photos: { src: string; alt: string }[];
+  width: number;
+  height: number;
+  label?: string;
+}) {
+  return (
+    <div className={s.photoFan}>
+      <FanScroll />
+      <div>
+        {photos.map((p) => (
+          <span key={p.src}>
+            <Image src={p.src} alt={p.alt} width={width} height={height} sizes="160px" />
+          </span>
+        ))}
+      </div>
+      {label && <small>{label}</small>}
+    </div>
   );
 }
 export function Ending({ next, label }: { next: string; label: string }) {
@@ -137,6 +237,15 @@ function PrePrimary() {
             <br />
             the curriculum.
           </h2>
+          <PhotoFan
+            photos={[1, 2, 3].map((n) => ({
+              src: `/page-images/pre-primary/about-nature-nurture${n}.webp`,
+              alt: "Pre-primary children at play on campus",
+            }))}
+            width={172}
+            height={230}
+            label="NATURE NURTURE @ PRE-PRIMARY"
+          />
         </div>
         <div data-enter>
           <p>
@@ -152,6 +261,20 @@ function PrePrimary() {
             relationships. Nature Nurture supports learning from nursery through
             Grade III.
           </p>
+          <p>
+            The approach is transdisciplinary: beyond conventional subjects,
+            children meet life skills, environmental ecology, financial literacy
+            and entrepreneurship, and are encouraged to honour all living
+            things, build meaningful relationships and grow into confident,
+            technology-savvy citizens.
+          </p>
+          <IntroFigure
+            src="/page-images/pre-primary/img1.webp"
+            width={1024}
+            height={683}
+            alt="Pre-primary children counting beads on an abacus"
+            caption="Counting beads, building number sense."
+          />
         </div>
       </section>
       <div>
@@ -234,6 +357,17 @@ function PrePrimary() {
           "Fine & gross motor skills",
           "Khelmahotsav",
         ]}
+        images={[
+          "art-and-craft",
+          "field-trip",
+          "little-scientist",
+          "class-activiities",
+          "numeracy",
+          "cognitive-thinking",
+          "games",
+          "fine-and-gross-motor-skills",
+          "khelmahotsav",
+        ].map((x) => `/page-images/pre-primary/activities-${x}.webp`)}
       />
       <Ending next="/nps-programs/primary-school" label="Primary School" />
     </>
@@ -256,6 +390,11 @@ function Primary() {
         art="wheel"
         className={s.primaryHero}
         foot="PRIMARY YEARS"
+        photos={[
+          { src: "/page-images/primary/activities-happy-hour.webp", caption: "Happy Hour!" },
+          { src: "/page-images/primary/activities-field-trip.webp", caption: "Out in the field" },
+          { src: "/page-images/primary/activities-activities-and-events.webp", caption: "Reading buddies" },
+        ]}
       />
       <section id="discover" className={`${s.section} ${s.intro}`}>
         <div>
@@ -277,6 +416,14 @@ function Primary() {
             and decision-making. Communication, collaboration and adaptability
             grow alongside academic understanding.
           </p>
+          <IntroFigure
+            src="/page-images/primary/img1.webp"
+            width={960}
+            height={1280}
+            alt="Two primary students reading Alice in Wonderland together"
+            caption="Two readers, one story."
+            portrait
+          />
         </div>
       </section>
       <section className={`${s.section} ${s.band}`}>
@@ -344,6 +491,12 @@ function Primary() {
           "Field trips",
         ]}
         title="A school day with room for discovery."
+        images={[
+          "happy-hour",
+          "activities-and-events",
+          "general-assembly",
+          "field-trip",
+        ].map((x) => `/page-images/primary/activities-${x}.webp`)}
       />
       <Ending next="/nps-programs/middle-school" label="Middle School" />
     </>
@@ -387,6 +540,13 @@ function Middle() {
             work. Students practise time management and take greater
             responsibility for their learning.
           </p>
+          <IntroFigure
+            src="/page-images/middle-school/img1.webp"
+            width={1024}
+            height={473}
+            alt="Middle school students holding their prize-winning Deshbhakti drawings"
+            caption="1st prize, Deshbhakti drawing: ideas, made visible."
+          />
         </div>
       </section>
       <section className={`${s.section} ${s.band}`}>
@@ -463,6 +623,15 @@ function Middle() {
           "Class activities",
           "Field trips",
         ]}
+        images={[
+          "carpentry",
+          "general-assembly",
+          "happy-hour",
+          "labs",
+          "robo-quest",
+          "class-activities",
+          "field-trip",
+        ].map((x) => `/page-images/middle-school/activities-${x}.webp`)}
       />
       <Ending next="/nps-programs/high-school" label="High School" />
     </>
@@ -603,6 +772,43 @@ function High() {
   );
 }
 
+const sp = (file: string) => `/page-images/special-section/${file}.webp`;
+const specialAlbums = [
+  {
+    name: "Khel Mahotsav 3.0",
+    photos: [
+      { src: sp("khel-mahotsav-3-0-all-over-champions"), alt: "Students and teachers lined up as overall champions at Khel Mahotsav 3.0", caption: "Overall champions", tag: "KHEL MAHOTSAV", width: 1400, height: 528 },
+      { src: sp("khel-mahotsav-3-0-basket-ball"), alt: "Students shooting baskets on the school court", caption: "Shooting hoops", tag: "BASKETBALL", width: 1254, height: 1254 },
+      { src: sp("khel-mahotsav-3-0-dribbling"), alt: "Students dribbling basketballs across the court", caption: "Dribble relay", tag: "DRIBBLING", width: 1400, height: 700 },
+      { src: sp("khel-mahotsav-3-0-penality-kick"), alt: "A student taking a penalty kick", caption: "The penalty kick", tag: "FOOTBALL", width: 1254, height: 1254 },
+      { src: sp("khel-mahotsav-3-0-running"), alt: "A student running towards the finish", caption: "The final stretch", tag: "TRACK", width: 1254, height: 1254 },
+      { src: sp("khel-mahotsav-3-0-throwing"), alt: "Students lined up for the throwing event", caption: "Ready, aim, throw", tag: "THROWING", width: 1400, height: 788 },
+    ],
+  },
+  {
+    name: "Celebrations",
+    photos: [
+      { src: sp("special-section-activities-1"), alt: "Students and teachers with yellow craft for a celebration", caption: "Colour day in the classroom", tag: "CRAFT", width: 1400, height: 785 },
+      { src: sp("special-section-activities-2"), alt: "Students and teachers dressed up for Christmas with Santa", caption: "Christmas, with Santa", tag: "CHRISTMAS", width: 1400, height: 785 },
+      { src: sp("special-section-activities-3"), alt: "Students holding the Indian flag", caption: "Vande Mataram", tag: "INDEPENDENCE", width: 1400, height: 785 },
+      { src: sp("special-section-activities-4"), alt: "Students holding Christmas balloons", caption: "Balloons and good cheer", tag: "FESTIVE", width: 1400, height: 785 },
+      { src: sp("special-section-activities-5"), alt: "Students dancing on stage", caption: "Dancing on stage", tag: "DANCE", width: 1400, height: 788 },
+      { src: sp("special-section-activities-6"), alt: "Students doing yoga on mats", caption: "Yoga together", tag: "YOGA", width: 1400, height: 788 },
+    ],
+  },
+  {
+    name: "Fireless Cooking",
+    photos: [1, 2, 3, 4, 5, 6].map((n) => ({
+      src: sp(`special-section-fireless-cooking-${n}`),
+      alt: "Special section students serving dishes they prepared at the fireless cooking day",
+      caption: ["Prepping the bhel", "A bouquet for the chef", "Serving the guests", "Fresh juice, poured", "The kitchen crew at work", "The proud team"][n - 1],
+      tag: "FIRELESS COOKING",
+      width: 1400,
+      height: 788,
+    })),
+  },
+];
+
 function Special() {
   return (
     <>
@@ -657,6 +863,10 @@ function Special() {
           Individual attention.
           <br />A shared sense of belonging.
         </p>
+        <p className={s.bandCite}>
+          “Some see the disabilities, but special educators see the
+          possibilities.”
+        </p>
       </section>
       <section className={s.section}>
         <span className={s.eyebrow}>A THOUGHTFUL PATHWAY</span>
@@ -704,6 +914,21 @@ function Special() {
           "School functions",
         ]}
       />
+      <PhotoTabs
+        variant="polaroid"
+        aspect="16 / 10"
+        accent="#aa694b"
+        eyebrow="FROM THE SPECIAL SECTION ALBUM"
+        title={
+          <>
+            Cheered on,
+            <br />
+            side by side.
+          </>
+        }
+        note="Pick an album: the Khel Mahotsav 3.0 sports day, celebrations through the year, or the fireless cooking day our students hosted."
+        albums={specialAlbums}
+      />
       <section
         className={`${s.section} ${s.intro}`}
         style={{ background: "#ede4d7" }}
@@ -730,6 +955,16 @@ function Special() {
   );
 }
 
+const ccaPhotos: BoardPhoto[] = [
+  { src: "/page-images/cca/carousel-img-1.webp", alt: "Students playing guitars, keyboard and drums in the school music room", caption: "The school band, mid-rehearsal", tag: "MUSIC" },
+  { src: "/page-images/cca/carousel-img-2.webp", alt: "A student leaping for a basketball", caption: "After-school basketball", tag: "SPORT" },
+  { src: "/page-images/cca/carousel-img-3.webp", alt: "Students following a dance instructor in the activity hall", caption: "Dance, step by step", tag: "DANCE" },
+  { src: "/page-images/cca/carousel-img-4.webp", alt: "Students presenting their work at an outdoor exhibition stall", caption: "Presenting to visitors", tag: "EXHIBITION" },
+  { src: "/page-images/cca/carousel-img-5.webp", alt: "Students listening to a guide on a factory floor", caption: "Field trip: how it’s made", tag: "FIELD TRIP" },
+  { src: "/page-images/cca/carousel-img-6.webp", alt: "Students gathered around equipment in a research lab", caption: "Field trip: inside a lab", tag: "INQUIRY" },
+  { src: "/page-images/cca/img1.webp", alt: "Three students meditating cross-legged", caption: "Meditation and stillness", tag: "REFLECTION" },
+];
+
 function Cca() {
   return (
     <>
@@ -744,14 +979,11 @@ function Cca() {
         }
         description="A voice, a team, a stage, a cause. Co-curricular learning gives every student new ways to take part."
         art="stage"
+        artNode={<CcaHeroArt />}
         className={s.ccaHero}
         foot="EXPRESSION MEETS PURPOSE"
       />
-      <div className={s.ribbon}>
-        <span data-drift>
-          VOICE + MOVEMENT + IMAGINATION + TEAMWORK + PURPOSE + VOICE + MOVEMENT
-        </span>
-      </div>
+      <CcaChips />
       <section id="discover" className={`${s.section} ${s.intro}`}>
         <div>
           <span className={s.eyebrow}>THE WHOLE CHILD</span>
@@ -777,6 +1009,17 @@ function Cca() {
         <ActivityMixer />
       </section>
       <StageScene />
+      <PhotoBoard
+        eyebrow="CCA, CAUGHT IN THE ACT"
+        title={
+          <>
+            Every period,
+            <br />a different stage.
+          </>
+        }
+        note="Band practice, a jump shot, a dance cue, a stall at the exhibition, a factory floor, a lab bench and a quiet minute of meditation, all from one school week."
+        photos={ccaPhotos}
+      />
       <section className={`${s.section} ${s.band}`}>
         <span className={s.eyebrow}>EVERYDAY PRACTICE, LASTING VALUES</span>
         <h2>A rhythm to school life.</h2>
@@ -794,6 +1037,26 @@ function Cca() {
             "Seminars, workshops, MUN and alumni engagement",
           ]}
         />
+        <a
+          className={s.calendarCard}
+          href="/page-images/cca/festivals-calendar.pdf"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg viewBox="0 0 48 48" aria-hidden>
+            <rect x="7" y="10" width="34" height="31" rx="4" />
+            <path d="M7 19h34M16 6v8M32 6v8" />
+            <circle cx="17" cy="27" r="2" />
+            <circle cx="24" cy="27" r="2" />
+            <circle cx="31" cy="27" r="2" />
+            <circle cx="17" cy="34" r="2" />
+            <circle cx="24" cy="34" r="2" />
+          </svg>
+          <span>
+            <small>FESTIVALS &amp; SPECIAL DAYS · PDF</small>
+            <strong>See the year’s celebration calendar ↗</strong>
+          </span>
+        </a>
       </section>
       <section className={s.section}>
         <span className={s.eyebrow}>MOMENTS THAT TRAVEL BEYOND CAMPUS</span>
@@ -814,7 +1077,7 @@ function Cca() {
             ],
             [
               "A sporting spirit",
-              "Students have competed at national and international levels in basketball, yachting, kickboxing and karate.",
+              "With after-school basketball coaching on campus, students have become champions at national and international levels in basketball, yachting, kickboxing and karate.",
             ],
             [
               "Culture, celebrated",

@@ -16,6 +16,7 @@ export interface SubjectTopper {
 export interface ResultTopper {
   name: string;
   detail: string;
+  photo?: string;
 }
 
 export interface YearResult {
@@ -36,6 +37,7 @@ export interface StudentSpotlight {
   bio?: string[];
   works?: string[];
   comingSoon?: boolean;
+  photo?: string;
 }
 
 export interface StudentsAtNpsContent {
@@ -87,11 +89,11 @@ export const studentsAtNpsContent: StudentsAtNpsContent = {
       stats: [],
       bands: [],
       toppers: [
-        { name: "Y. Mokshagna Veeran", detail: "485 / 500" },
-        { name: "Dhruv Kumar", detail: "484 / 500" },
-        { name: "Gadde Likhith", detail: "483 / 500" },
-        { name: "Siddhanth Vaidya", detail: "480 / 500" },
-        { name: "Shrestha Subudhi", detail: "477 / 500" },
+        { name: "Y. Mokshagna Veeran", detail: "485 / 500", photo: "/page-images/students-at-nps/y-mokshagna-veeran.webp" },
+        { name: "Dhruv Kumar", detail: "484 / 500", photo: "/page-images/students-at-nps/dhruv-kumar.webp" },
+        { name: "Gadde Likhith", detail: "483 / 500", photo: "/page-images/students-at-nps/gaade-lakhith.webp" },
+        { name: "Siddhanth Vaidya", detail: "480 / 500", photo: "/page-images/students-at-nps/siddhanth-vaidya.webp" },
+        { name: "Shrestha Subudhi", detail: "477 / 500", photo: "/page-images/students-at-nps/shresdha-subudhi.webp" },
       ],
     },
     {
@@ -111,8 +113,8 @@ export const studentsAtNpsContent: StudentsAtNpsContent = {
         { range: "60% – 69%", count: "04 Students" },
       ],
       toppers: [
-        { name: "Zoya Khanam", detail: "97.4%" },
-        { name: "K. Hasvitha Reddy", detail: "97%" },
+        { name: "Zoya Khanam", detail: "97.4%", photo: "/page-images/students-at-nps/zoya-khanam.webp" },
+        { name: "K. Hasvitha Reddy", detail: "97%", photo: "/page-images/students-at-nps/k-hasvitha-reddy.webp" },
       ],
     },
     {
@@ -132,8 +134,8 @@ export const studentsAtNpsContent: StudentsAtNpsContent = {
         { range: "60% – 69%", count: "04 Students" },
       ],
       toppers: [
-        { name: "Gamineni Aniketh", detail: "97%" },
-        { name: "Medha Singh", detail: "96%" },
+        { name: "Gamineni Aniketh", detail: "97%", photo: "/page-images/students-at-nps/gamineni-aniketh.webp" },
+        { name: "Medha Singh", detail: "96%", photo: "/page-images/students-at-nps/medha-singh.webp" },
       ],
     },
     {
@@ -150,8 +152,8 @@ export const studentsAtNpsContent: StudentsAtNpsContent = {
         { range: "60% – 69%", count: "05 Students" },
       ],
       toppers: [
-        { name: "Kakkera Praneeth", detail: "97.4%" },
-        { name: "Sarvagya Singh Sambyal", detail: "97%" },
+        { name: "Kakkera Praneeth", detail: "97.4%", photo: "/page-images/students-at-nps/kakkera-praneeth.webp" },
+        { name: "Sarvagya Singh Sambyal", detail: "97%", photo: "/page-images/students-at-nps/sarvagya-singh-sambyal.webp" },
       ],
     },
     {
@@ -171,8 +173,8 @@ export const studentsAtNpsContent: StudentsAtNpsContent = {
         { range: "70% – 79%", count: "02 Students" },
       ],
       toppers: [
-        { name: "Yadlapally Shree Dhanvi", detail: "578 / 600 — 96.33%" },
-        { name: "Chinna Balareddy Sri Siddharth", detail: "577 / 600 — 96.16%" },
+        { name: "Yadlapally Shree Dhanvi", detail: "578 / 600 — 96.33%", photo: "/page-images/students-at-nps/yadlapally-shree-dhanvi.webp" },
+        { name: "Chinna Balareddy Sri Siddharth", detail: "577 / 600 — 96.16%", photo: "/page-images/students-at-nps/chinna-balareddy-sri-siddharth.webp" },
       ],
     },
     {
@@ -194,8 +196,8 @@ export const studentsAtNpsContent: StudentsAtNpsContent = {
         { range: "Above 60%", count: "03 Students" },
       ],
       toppers: [
-        { name: "Kandru Hima Surya", detail: "City Topper & School Topper — 98.16%" },
-        { name: "Jyothiraditya", detail: "School 2nd Topper — 97.3%" },
+        { name: "Kandru Hima Surya", detail: "City Topper & School Topper — 98.16%", photo: "/page-images/students-at-nps/kandru-hima-surya.webp" },
+        { name: "Jyothiraditya", detail: "School 2nd Topper — 97.3%", photo: "/page-images/students-at-nps/jyothiraditya.webp" },
       ],
     },
     {
@@ -211,8 +213,8 @@ export const studentsAtNpsContent: StudentsAtNpsContent = {
       ],
       bands: [],
       toppers: [
-        { name: "Manasi Agarwal", detail: "School Topper I — 98.2%" },
-        { name: "Tanvi Reddy Kesiredd", detail: "School Topper II — 97.8%" },
+        { name: "Manasi Agarwal", detail: "School Topper I — 98.2%", photo: "/page-images/students-at-nps/manasi-agarwal.webp" },
+        { name: "Tanvi Reddy Kesiredd", detail: "School Topper II — 97.8%", photo: "/page-images/students-at-nps/tanvi-reddy-kesiredd.webp" },
       ],
       subjectToppers: [
         { subject: "English", entries: ["Dhruv Thakker — 94%"] },
@@ -388,6 +390,7 @@ export const studentsAtNpsContent: StudentsAtNpsContent = {
   spotlights: [
     {
       key: "jnaneshwar-saravanan",
+      photo: "/page-images/students-at-nps/jnaneshwar-saravanan.webp",
       name: "Jnaneshwar Saravanan",
       bio: [
         "Jnaneshwar bubbles over with enthusiasm and is curious about the different things around him, always carrying a number of questions in his mind.",
@@ -395,9 +398,45 @@ export const studentsAtNpsContent: StudentsAtNpsContent = {
       ],
       works: ["The League of Superheroes", "The Adventures of Big Daddy"],
     },
-    { key: "avinash-gondela", name: "Avinash Gondela", comingSoon: true },
-    { key: "ps-s-vyshnavi", name: "P.S. S. Vyshnavi", comingSoon: true },
-    { key: "pranitha-sridhar", name: "Pranitha Sridhar", comingSoon: true },
-    { key: "ayan-bajpai", name: "Ayan Bajpai", comingSoon: true },
+    {
+      key: "avinash-gondela",
+      name: "Avinash Gondela",
+      photo: "/page-images/students-at-nps/avinash-gondela.webp",
+      bio: [
+        "An organised thinker who is calm and peaceful, Avinash reads widely, loves sharing his ideas and writes short stories. He is well-mannered and self-disciplined.",
+        "His story “The Secret of the Blue Blood” appeared in the book “Out of the Cocoon.”",
+      ],
+      works: ["The Secret of the Blue Blood"],
+    },
+    {
+      key: "ps-s-vyshnavi",
+      name: "P.S. S. Vyshnavi",
+      photo: "/page-images/students-at-nps/p-s-s-vyshnavi.webp",
+      bio: [
+        "Bright and intelligent, Vyshnavi completes her work on time and with great care.",
+        "Her story “The Three Friends” appeared in the book “Out of the Cocoon.”",
+      ],
+      works: ["The Three Friends"],
+    },
+    {
+      key: "pranitha-sridhar",
+      name: "Pranitha Sridhar",
+      photo: "/page-images/students-at-nps/pranitha-sridhar.webp",
+      bio: [
+        "Courteous and self-disciplined, Pranitha holds deep respect for her parents and teachers.",
+        "Her story “Santa Claus Truth or Tale” appeared in the book “Out of the Cocoon.”",
+      ],
+      works: ["Santa Claus Truth or Tale"],
+    },
+    {
+      key: "ayan-bajpai",
+      name: "Ayan Bajpai",
+      photo: "/page-images/students-at-nps/ayan-bajpai.webp",
+      bio: [
+        "Full of innovative ideas, Ayan enjoys role plays and hands-on activities.",
+        "His story “The Wooden Pots” appeared in the book “Out of the Cocoon.”",
+      ],
+      works: ["The Wooden Pots"],
+    },
   ],
 };

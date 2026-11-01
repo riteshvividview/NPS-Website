@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { categoryMeta } from "./categoryMeta";
 import styles from "./AchieverCard.module.css";
 import type { Achiever } from "@/content/pages/youngAchievers";
@@ -23,8 +24,7 @@ function initials(name: string) {
 }
 
 /** Tap/click to flip — not hover — so the same interaction works on touch
- *  and desktop alike (this page's distinct effect: a profile card that
- *  flips to reveal the student's full story on its back). */
+ *  and desktop alike: the card flips to reveal the student's full story. */
 export default function AchieverCard({ achiever }: { achiever: Achiever }) {
   const [flipped, setFlipped] = useState(false);
   const meta = categoryMeta[achiever.category];
@@ -32,21 +32,32 @@ export default function AchieverCard({ achiever }: { achiever: Achiever }) {
 
   return (
     <button
-      data-pointer-depth
       data-category={achiever.category}
       type="button"
-      className={`${styles.card} ${flipped ? styles.isFlipped : ""}`}
+      className={`${styles.card} ${achiever.photo ? styles.withPhoto : ""} ${flipped ? styles.isFlipped : ""}`}
       onClick={() => setFlipped((f) => !f)}
       aria-expanded={flipped}
       aria-label={`${achiever.name} — tap to ${flipped ? "show summary" : "read full story"}`}
     >
       <div className={styles.inner}>
         <div className={styles.face} aria-hidden={flipped}>
-          <span className={`${styles.avatar} ${tone}`}>{initials(achiever.name)}</span>
-          <span className={`${styles.categoryBadge} ${tone}`}>
-            <i className={meta.icon} aria-hidden="true" />
-            {meta.label}
-          </span>
+          {achiever.photo ? (
+            <span className={styles.photo}>
+              <Image src={achiever.photo} alt="" width={1254} height={1254} sizes="(max-width: 639px) 45vw, 360px" />
+              <span className={`${styles.categoryBadge} ${tone}`}>
+                <i className={meta.icon} aria-hidden="true" />
+                {meta.label}
+              </span>
+            </span>
+          ) : (
+            <>
+              <span className={`${styles.avatar} ${tone}`}>{initials(achiever.name)}</span>
+              <span className={`${styles.categoryBadge} ${tone}`}>
+                <i className={meta.icon} aria-hidden="true" />
+                {meta.label}
+              </span>
+            </>
+          )}
           <h3 className={styles.name}>{achiever.name}</h3>
           {achiever.grade && <span className={styles.grade}>{achiever.grade}</span>}
           <p className={styles.teaser}>{achiever.teaser}</p>

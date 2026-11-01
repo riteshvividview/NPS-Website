@@ -107,6 +107,10 @@ export default function OurPeople({ content }: { content: OurPeopleContent }) {
                   </span>
                   <span className={styles.portraitCaptionLine2}>{p.captionLine2}</span>
                 </div>
+                <div className={styles.portraitNameOutside} aria-hidden="true">
+                  <span className={styles.portraitName}>{p.name}</span>
+                  <span className={styles.portraitDesignation}>{p.designation}</span>
+                </div>
               </div>
             ))}
           </div>
