@@ -9,6 +9,7 @@ import Header from "@/components/layout/Header/Header";
 import HeaderInteractionsRunner from "@/components/layout/Header/HeaderInteractionsRunner";
 import Footer from "@/components/layout/Footer/Footer";
 import SmoothScrollProvider from "@/components/home/SmoothScrollProvider";
+import SchoolChatbot from "@/components/chatbot/SchoolChatbot";
 import Script from "next/script";
 
 // --- Bulgash, headline role only (2026-10-13, revised 2026-10-14) ---
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PageEntranceRunner />
           <Footer />
         </SmoothScrollProvider>
+        <SchoolChatbot />
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger

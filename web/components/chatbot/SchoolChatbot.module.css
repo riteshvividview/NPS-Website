@@ -1,0 +1,68 @@
+/* Sits just above the fixed Digital Library link. */
+.dock {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: calc(env(safe-area-inset-bottom) + 82px);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-public-sans), sans-serif;
+  animation: settle .3s ease-out .1s backwards;
+}
+.dock[hidden] { display: none; }
+
+.launcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 18px 5px 5px;
+  border: 0;
+  border-radius: 32px;
+  background: var(--green-deep);
+  color: #fff;
+  font: 600 14px/1 var(--font-public-sans), sans-serif;
+  box-shadow: 0 0 0 1px rgba(233, 211, 140, .55), 0 10px 26px rgba(14, 34, 21, .28);
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.launcher:hover { background: #1f4d2e; }
+.launcher:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.crest {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+}
+.crest img { width: 40px; height: auto; }
+
+.hint {
+  display: flex;
+  align-items: flex-start;
+  max-width: 250px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 8px 26px rgba(14, 34, 21, .18);
+  animation: appear .3s ease-out;
+}
+.hint button { border: 0; background: none; color: inherit; font: 500 14px/1.45 var(--font-public-sans), sans-serif; text-align: left; cursor: pointer; }
+.hint button:first-child { padding: 12px 0 12px 15px; }
+.hint .dismiss { flex: none; width: 40px; height: 40px; font-size: 20px; line-height: 1; text-align: center; }
+.hint button:focus-visible { outline: 2px solid var(--green-mid); outline-offset: -2px; border-radius: 12px; }
+
+@keyframes settle { from { opacity: 0; transform: scale(.92); } }
+@keyframes appear { from { opacity: 0; transform: translateX(8px); } }
+
+@media (max-width: 600px) {
+  .dock { right: max(14px, env(safe-area-inset-right)); bottom: calc(env(safe-area-inset-bottom) + 70px); }
+  .launcher { padding: 4px; }
+  .label, .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock, .hint { animation: none; }
+  .launcher { transition: none; }
+}
